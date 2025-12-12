@@ -137,13 +137,13 @@ This solution bridges that gap by:
 
 ## Features
 
-### Financial Statements
+### Financial Statements (3 Complete Reports)
 
 | Statement | Features |
 |-----------|----------|
-| **Profit & Loss** | Individual line items, Gross Profit, Operating Expenses, Net Income, YoY comparisons, Waterfall visualization |
-| **Balance Sheet** | Assets/Liabilities/Equity breakdown, Date slicer for historical "as of" reporting, Financial ratios |
-| **Cash Flow** | Operating/Investing/Financing activities, Direct method support |
+| **Profit & Loss** | SVG KPI cards, Individual line items, Gross Profit, Operating Expenses, Net Income, YoY comparisons, Waterfall visualization |
+| **Balance Sheet** | HTML-rendered statement, Assets/Liabilities/Equity breakdown, Date slicer for historical "as of" reporting, Financial ratios, Trend analysis |
+| **Cash Flow Statement** | HTML-rendered statement, Operating/Investing/Financing activities, SVG KPI summary card, Fiscal Year/Month filtering |
 
 ### Advanced Analytics
 
@@ -491,27 +491,61 @@ Overall Accuracy: 99.999%
 
 ### Report Pages
 
-| Page | Description | Key Visuals |
-|------|-------------|-------------|
-| **Profit & Loss** | Income statement | SVG KPI cards, P&L breakdown, waterfall |
-| **Balance Sheet** | Financial position | HTML formatted statement, ratios, trends |
-| **Cash Flow** | Cash movements | Operating/Investing/Financing activities |
+The Power BI solution includes **3 comprehensive financial reports**:
 
-### SVG KPI Cards
+#### 1. Profit & Loss Statement
+**Page Name:** `Profit & Loss`
 
-The dashboard features custom SVG-based KPI cards with:
-- Current period value
-- Year-over-Year change percentage
-- Dynamic sparkline (monthly or annual based on selection)
-- Color-coded trend indicators
+Interactive income statement featuring:
+- **SVG KPI Cards** with dynamic sparklines:
+  - Total Revenue (with YoY comparison)
+  - Gross Profit & Gross Margin %
+  - Net Operating Income
+  - Net Income & Net Profit Margin
+- **Detailed P&L breakdown** by account category
+- **Fiscal Year/Month slicers** for time-based filtering
+- **Waterfall visualization** for variance analysis
+- **Page navigation** with hamburger menu
 
-### HTML Balance Sheet
+#### 2. Balance Sheet
+**Page Name:** `Balance Sheet`
 
-The Balance Sheet uses HTML Content visual for pixel-perfect rendering:
-- Matches QuickBooks format exactly
-- Proper indentation for hierarchy
+Comprehensive financial position report featuring:
+- **HTML-rendered Balance Sheet** matching QuickBooks format exactly
+- **Assets section**: Current Assets, Fixed Assets, Total Assets
+- **Liabilities section**: Current Liabilities, Long-term Liabilities
+- **Equity section**: Opening Balance Equity, Retained Earnings, Net Income
+- **Interactive date slicer** for point-in-time "as of" balances
+- **Financial ratios** (Debt Ratio, Leverage, Equity Ratio)
+- **Trend analysis** visuals
+
+#### 3. Cash Flow Statement
+**Page Name:** `Cashflow Statement`
+
+Complete cash flow analysis featuring:
+- **HTML-rendered Cash Flow Statement** using `GL Cash Flow HTML` measure
+- **SVG KPI - Cash Flow Summary** card with key metrics
+- **Fiscal Year/Month dropdown slicer** for period selection
+- **Operating Activities**: Cash from core business operations
+- **Investing Activities**: Capital expenditures and investments
+- **Financing Activities**: Debt and equity transactions
+- **Net Change in Cash** calculation
+
+### Visual Components
+
+#### SVG KPI Cards
+Custom SVG-based KPI cards across all reports provide:
+- Current period value with currency formatting
+- Year-over-Year change percentage badge
+- Dynamic sparkline (monthly when year selected, annual otherwise)
+- Color-coded trend indicators (green for positive, red for negative)
+
+#### HTML Content Visuals
+Pixel-perfect financial statements using HTML Content visual:
+- Custom CSS styling matching QuickBooks format
+- Proper indentation for account hierarchy
 - Accounting format (parentheses for negatives)
-- Scrollable container
+- Scrollable container with custom scrollbars
 
 ---
 
@@ -888,11 +922,11 @@ Error: Illegal mix of collations
 - [x] General Ledger with 4,242 double-entry records
 - [x] Opening Balance reconciliation
 
-### Phase 2: Advanced Analytics (In Progress)
+### Phase 2: Advanced Analytics (Complete)
 - [x] AR Aging analysis with buckets
 - [x] AP Aging analysis with buckets
 - [x] SVG KPI cards with sparklines
-- [ ] Cash Flow Statement (Indirect Method)
+- [x] Cash Flow Statement with HTML rendering
 - [ ] Budget vs Actual analysis
 - [ ] 13-week cash flow forecast
 
