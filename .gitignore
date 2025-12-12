@@ -1,0 +1,50 @@
+# Sensitive files
+tokens.json
+*.env
+credentials.json
+practice creds.txt
+
+# Claude/AI files
+.claude/
+
+# Power BI cache files
+*.pbi/cache.abf
+.pbi/cache.abf
+
+# Local settings
+.pbi/localSettings.json
+.pbi/editorSettings.json
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+nul
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# Logs
+*.log
+logs/
