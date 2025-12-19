@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "d3a87a8a14ce3c252909",
+  "position": {
+    "x": 1301.4710579114746,
+    "y": 109.01497263433744,
+    "z": 7000,
+    "height": 224.73855896924948,
+    "width": 607.12953990200231,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
+    "query": {
+      "queryState": {
+        "content": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "_GL_CF_Reconciliation"
+                }
+              },
+              "queryRef": "_Measures._GL_CF_Reconciliation",
+              "nativeQueryRef": "_GL_CF_Reconciliation"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

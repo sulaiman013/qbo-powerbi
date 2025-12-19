@@ -1,0 +1,84 @@
+table 'Dim Date'
+	lineageTag: 6f0d2118-1f04-43ac-af19-70c2b0876b3f
+	dataCategory: Time
+
+	column date_key
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 5647a47b-5c32-4add-b434-27dd38dd862f
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column day_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: cd09ec8c-eb90-4308-81e4-77c04367d150
+		summarizeBy: sum
+		sourceColumn: day_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: c8872b2e-82db-4a18-8bc4-a087d34c1996
+		summarizeBy: sum
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: faf0f2c9-a9be-42bf-89a9-5b0eb90ece8a
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_number
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter_name
+		dataType: string
+		lineageTag: 6cd36976-8041-4c26-899d-28b3b46d92cb
+		summarizeBy: none
+		sourceColumn: quarter_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column period_year_month
+		dataType: string
+		lineageTag: 2da43a04-cea7-4a32-b3c0-ed6beab5243c
+		summarizeBy: none
+		sourceColumn: period_year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year
+		dataType: int64
+		formatString: 0
+		lineageTag: bfbfd2b6-9db2-41d7-b23b-10001706b6d7
+		summarizeBy: sum
+		sourceColumn: fiscal_year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Date' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "icla_finance_gold", [ReturnSingleDatabase=true]),
+				    icla_finance_gold_dim_date = Source{[Schema="icla_finance_gold",Item="dim_date"]}[Data],
+				    #"Columns removed by Measure Killer"= Table.SelectColumns(icla_finance_gold_dim_date,{"day_of_month","fiscal_year","month_name","period_year_month","month_number","quarter_name","date_key"})
+				in
+				    #"Columns removed by Measure Killer"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

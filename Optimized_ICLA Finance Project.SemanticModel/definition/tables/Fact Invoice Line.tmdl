@@ -1,0 +1,65 @@
+table 'Fact Invoice Line'
+	lineageTag: 710c130f-91f2-4601-96ab-00ce88a8bb00
+
+	column invoice_date_key
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4616945c-6fd6-4c98-a346-14e97e60fc38
+		summarizeBy: none
+		sourceColumn: invoice_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column customer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5dae4885-9bc2-4646-93ba-a8ee31b57fd1
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ab05d39-7457-40cf-89c9-437d3fc7ac4d
+		summarizeBy: none
+		sourceColumn: item_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount
+		dataType: double
+		lineageTag: fd4d1e55-7a0d-4f9b-8b61-1fd6d0205cf5
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column account_key
+		dataType: int64
+		formatString: 0
+		lineageTag: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+		summarizeBy: none
+		sourceColumn: account_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact Invoice Line' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "icla_finance_gold", [ReturnSingleDatabase=true]),
+				    icla_finance_gold_fact_invoice_line = Source{[Schema="icla_finance_gold",Item="fact_invoice_line"]}[Data],
+				    #"Columns removed by Measure Killer"= Table.SelectColumns(icla_finance_gold_fact_invoice_line,{"account_key","amount","customer_key","invoice_date_key","item_key"})
+				in
+				    #"Columns removed by Measure Killer"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

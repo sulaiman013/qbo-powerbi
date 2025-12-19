@@ -1,0 +1,63 @@
+table 'Fact Bill'
+	lineageTag: 089e2823-a5c7-4a8c-99a0-b558fd5f22b2
+
+	column bill_date_key
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8426c334-299e-45ec-b131-9fd23df1a7c6
+		summarizeBy: none
+		sourceColumn: bill_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column due_date_key
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 729cf6ee-4e98-4917-8564-ad6af6e71b17
+		summarizeBy: none
+		sourceColumn: due_date_key
+
+		variation Variation
+			isDefault
+			relationship: e4147834-5af9-4e42-9c05-af5bdbd4933d
+			defaultHierarchy: LocalDateTable_be78c1c2-ab72-4c1b-a7d1-7f946ca52066.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column vendor_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 4192d3d8-09f2-4d79-b338-89f21a509fcf
+		summarizeBy: none
+		sourceColumn: vendor_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_amount
+		dataType: double
+		lineageTag: 761e10be-3a00-402e-9bab-c0f682491432
+		summarizeBy: sum
+		sourceColumn: total_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Fact Bill' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "icla_finance_gold", [ReturnSingleDatabase=true]),
+				    icla_finance_gold_fact_bill = Source{[Schema="icla_finance_gold",Item="fact_bill"]}[Data],
+				    #"Columns removed by Measure Killer"= Table.SelectColumns(icla_finance_gold_fact_bill,{"bill_date_key","total_amount","due_date_key","vendor_key"})
+				in
+				    #"Columns removed by Measure Killer"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

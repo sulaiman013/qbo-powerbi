@@ -1,0 +1,27 @@
+table 'Dim Aging Bucket'
+	lineageTag: d49fc3df-7f48-47ca-a707-28d724da39b4
+
+	column bucket_key
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 1786bcd2-d65d-460c-9a07-5419e1b36b87
+		summarizeBy: none
+		sourceColumn: bucket_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Aging Bucket' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "icla_finance_gold", [ReturnSingleDatabase=true]),
+				    icla_finance_gold_dim_aging_bucket = Source{[Schema="icla_finance_gold",Item="dim_aging_bucket"]}[Data],
+				    #"Columns removed by Measure Killer"= Table.SelectColumns(icla_finance_gold_dim_aging_bucket,{"bucket_key"})
+				in
+				    #"Columns removed by Measure Killer"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

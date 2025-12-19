@@ -1,0 +1,67 @@
+table 'Dim Account'
+	lineageTag: 52a282eb-24b2-423b-91a9-aab960a478b6
+
+	column account_key
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 00d51dda-af7b-4542-82be-a33a6589c349
+		summarizeBy: none
+		sourceColumn: account_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_id
+		dataType: string
+		lineageTag: e4b828ab-4aad-4085-b8c0-fdc74ec5648c
+		summarizeBy: none
+		sourceColumn: account_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_name
+		dataType: string
+		lineageTag: 94194bec-2f5d-4d35-afd6-198fab6b8bc0
+		summarizeBy: none
+		sourceColumn: account_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_type
+		dataType: string
+		lineageTag: 369f5cf6-777d-4a1d-adc1-deca3f7cfe36
+		summarizeBy: none
+		sourceColumn: account_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column classification
+		dataType: string
+		lineageTag: f284e679-c213-49df-8203-e85688f23779
+		summarizeBy: none
+		sourceColumn: classification
+
+		annotation SummarizationSetBy = Automatic
+
+	column fully_qualified_name
+		dataType: string
+		lineageTag: 339b19e7-441b-478d-a394-bbf66e8ef9ad
+		summarizeBy: none
+		sourceColumn: fully_qualified_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Account' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "icla_finance_gold", [ReturnSingleDatabase=true]),
+				    icla_finance_gold_dim_account = Source{[Schema="icla_finance_gold",Item="dim_account"]}[Data],
+				    #"Columns removed by Measure Killer"= Table.SelectColumns(icla_finance_gold_dim_account,{"classification","account_id","account_type","account_name","fully_qualified_name","account_key"})
+				in
+				    #"Columns removed by Measure Killer"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,27 @@
+table 'Dim Vendor'
+	lineageTag: 4810d1ee-0e3c-4c47-810e-6ffc20811dbb
+
+	column vendor_key
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: db209412-336d-4024-93ed-cfc4b28606e2
+		summarizeBy: none
+		sourceColumn: vendor_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Vendor' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "icla_finance_gold", [ReturnSingleDatabase=true]),
+				    icla_finance_gold_dim_vendor = Source{[Schema="icla_finance_gold",Item="dim_vendor"]}[Data],
+				    #"Columns removed by Measure Killer"= Table.SelectColumns(icla_finance_gold_dim_vendor,{"vendor_key"})
+				in
+				    #"Columns removed by Measure Killer"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

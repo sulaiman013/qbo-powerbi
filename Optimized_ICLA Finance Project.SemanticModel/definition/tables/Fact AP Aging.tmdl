@@ -1,0 +1,51 @@
+table 'Fact AP Aging'
+	lineageTag: 76c6b27f-4ff7-47ac-9d08-c501e2ebfd59
+
+	column as_of_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 02d9d5de-9d03-43ef-92c4-7ec5898ceeae
+		summarizeBy: none
+		sourceColumn: as_of_date
+
+		variation Variation
+			isDefault
+			relationship: 0da3a053-3799-4654-a7fe-ab7e0db01607
+			defaultHierarchy: LocalDateTable_eecccaab-b722-4c81-a994-fd03442cf510.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column vendor_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 6df0b56c-2b7b-48a1-a8a1-985e2ff33aa2
+		summarizeBy: none
+		sourceColumn: vendor_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column bucket_key
+		dataType: int64
+		formatString: 0
+		lineageTag: ffef92b3-1cb2-47cc-aea2-60c4fee2c1b5
+		summarizeBy: none
+		sourceColumn: bucket_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact AP Aging' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "icla_finance_gold", [ReturnSingleDatabase=true]),
+				    icla_finance_gold_fact_ap_aging = Source{[Schema="icla_finance_gold",Item="fact_ap_aging"]}[Data],
+				    #"Columns removed by Measure Killer"= Table.SelectColumns(icla_finance_gold_fact_ap_aging,{"as_of_date","vendor_key","bucket_key"})
+				in
+				    #"Columns removed by Measure Killer"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,83 @@
+table 'Fact General Ledger'
+	lineageTag: gl000001-0000-0000-0000-000000000001
+
+	column gl_key
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: gl000001-0001-0000-0000-000000000001
+		summarizeBy: sum
+		sourceColumn: gl_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: gl000001-0005-0000-0000-000000000005
+		summarizeBy: none
+		sourceColumn: transaction_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column account_key
+		dataType: int64
+		formatString: 0
+		lineageTag: gl000001-0007-0000-0000-000000000007
+		summarizeBy: none
+		sourceColumn: account_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column debit_amount
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: gl000001-0008-0000-0000-000000000008
+		summarizeBy: sum
+		sourceColumn: debit_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column credit_amount
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: gl000001-0009-0000-0000-000000000009
+		summarizeBy: sum
+		sourceColumn: credit_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: gl000001-0010-0000-0000-000000000010
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_key
+		dataType: int64
+		formatString: 0
+		lineageTag: gl000001-0011-0000-0000-000000000011
+		summarizeBy: none
+		sourceColumn: vendor_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact General Ledger' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "icla_finance_gold", [ReturnSingleDatabase=true]),
+				    icla_finance_gold_fact_general_ledger = Source{[Schema="icla_finance_gold",Item="fact_general_ledger"]}[Data],
+				    #"Columns removed by Measure Killer"= Table.SelectColumns(icla_finance_gold_fact_general_ledger,{"gl_key","vendor_key","transaction_date","debit_amount","account_key","customer_key","credit_amount"})
+				in
+				    #"Columns removed by Measure Killer"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

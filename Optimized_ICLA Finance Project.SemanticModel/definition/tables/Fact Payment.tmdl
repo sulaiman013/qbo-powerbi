@@ -1,0 +1,46 @@
+table 'Fact Payment'
+	lineageTag: dbc300ba-3318-4131-973f-7a424d4847a0
+
+	column payment_date_key
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3e62fa0c-f1bd-4481-9dd6-f8c55ab0b854
+		summarizeBy: none
+		sourceColumn: payment_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column customer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b29ce42-5d7b-4280-a841-9d2a8b372191
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 89023bba-c3fd-46e1-9221-16d587fda07a
+		summarizeBy: none
+		sourceColumn: vendor_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact Payment' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "icla_finance_gold", [ReturnSingleDatabase=true]),
+				    icla_finance_gold_fact_payment = Source{[Schema="icla_finance_gold",Item="fact_payment"]}[Data],
+				    #"Columns removed by Measure Killer"= Table.SelectColumns(icla_finance_gold_fact_payment,{"payment_date_key","vendor_key","customer_key"})
+				in
+				    #"Columns removed by Measure Killer"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
